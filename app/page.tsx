@@ -131,6 +131,8 @@ export default function Home() {
       // Upload file
       const uploadResult = await uploadFiles(file)
 
+      console.log('Upload result:', JSON.stringify(uploadResult, null, 2))
+
       if (!uploadResult.success) {
         setError(uploadResult.error || 'Failed to upload file')
         setLoading(false)
@@ -139,16 +141,39 @@ export default function Home() {
 
       // Call agent with uploaded file
       const result = await callAIAgent(
-        'Please analyze this CSV file and segment the email leads by type and playbook.',
+        `Analyze the uploaded CSV file containing email lead data. The CSV has columns: Email, Playbook Title, and Date.
+
+Please categorize each email as either "business" (corporate domains like company.com, corp.io) or "free" (Gmail, Yahoo, Hotmail, Outlook, Proton, etc.).
+
+Extract the following information for each email:
+- Email address
+- Email type (business or free)
+- Playbook title
+- Date (ISO format YYYY-MM-DD)
+- Week (format: YYYY-WXX)
+- Month (format: YYYY-MM)
+- Year (format: YYYY)
+
+Also provide summary statistics:
+- Total number of leads
+- Number of business emails
+- Number of free emails
+- Breakdown by playbook showing total, business, and free counts for each playbook
+
+Return the data in JSON format with "emails" array and "summary" object.`,
         AGENT_ID,
         { assets: uploadResult.asset_ids }
       )
+
+      console.log('Agent result:', JSON.stringify(result, null, 2))
 
       if (result.success && result.response.status === 'success') {
         setData(result.response.result as AgentResult)
         setCurrentPage(1) // Reset to first page
       } else {
-        setError(result.response.message || 'Failed to analyze emails')
+        const errorMsg = result.response.message || result.error || 'Failed to analyze emails'
+        console.error('Agent error:', errorMsg)
+        setError(errorMsg)
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An unexpected error occurred')
