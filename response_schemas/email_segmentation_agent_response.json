@@ -1,0 +1,138 @@
+{
+  "agent_name": "Email Segmentation Agent",
+  "agent_id": "6986e8372bbf2672a222c2f6",
+  "agent_purpose": "assistant",
+  "description": "Analyzes CSV data containing email leads, categorizes emails as business or free, segments by playbook titles, and provides summary statistics with temporal data (date, week, month, year)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "emails": [
+        {
+          "email": "string",
+          "emailType": "string",
+          "playbookTitle": "string",
+          "date": "string",
+          "week": "string",
+          "month": "string",
+          "year": "string"
+        }
+      ],
+      "summary": {
+        "totalLeads": "number",
+        "businessLeads": "number",
+        "freeLeads": "number",
+        "playbookBreakdown": {
+          "Sales Strategy": {
+            "total": "number",
+            "business": "number",
+            "free": "number"
+          },
+          "Marketing Plan": {
+            "total": "number",
+            "business": "number",
+            "free": "number"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "emails": [
+        {
+          "email": "user@corporate.com",
+          "emailType": "business",
+          "playbookTitle": "Sales Strategy",
+          "date": "2023-10-05",
+          "week": "2023-W40",
+          "month": "2023-10",
+          "year": "2023"
+        },
+        {
+          "email": "example@gmail.com",
+          "emailType": "free",
+          "playbookTitle": "Marketing Plan",
+          "date": "2023-10-06",
+          "week": "2023-W40",
+          "month": "2023-10",
+          "year": "2023"
+        }
+      ],
+      "summary": {
+        "totalLeads": 2,
+        "businessLeads": 1,
+        "freeLeads": 1,
+        "playbookBreakdown": {
+          "Sales Strategy": {
+            "total": 1,
+            "business": 1,
+            "free": 0
+          },
+          "Marketing Plan": {
+            "total": 1,
+            "business": 0,
+            "free": 1
+          }
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Email Segmentation Agent",
+      "timestamp": "2023-10-06T14:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-07T07:23:38.154223",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "emails": [
+        {
+          "email": "user@corporate.com",
+          "emailType": "business",
+          "playbookTitle": "Sales Strategy",
+          "date": "2023-10-05",
+          "week": "2023-W40",
+          "month": "2023-10",
+          "year": "2023"
+        },
+        {
+          "email": "example@gmail.com",
+          "emailType": "free",
+          "playbookTitle": "Marketing Plan",
+          "date": "2023-10-06",
+          "week": "2023-W40",
+          "month": "2023-10",
+          "year": "2023"
+        }
+      ],
+      "summary": {
+        "totalLeads": 2,
+        "businessLeads": 1,
+        "freeLeads": 1,
+        "playbookBreakdown": {
+          "Sales Strategy": {
+            "total": 1,
+            "business": 1,
+            "free": 0
+          },
+          "Marketing Plan": {
+            "total": 1,
+            "business": 0,
+            "free": 1
+          }
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Email Segmentation Agent",
+      "timestamp": "2023-10-06T14:30:00Z"
+    }
+  }
+}

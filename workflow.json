@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "CSV Upload",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "email_segmentation_agent",
+      "type": "Agent",
+      "label": "Email Segmentation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6986e8372bbf2672a222c2f6",
+      "agent_name": "Email Segmentation Agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Dashboard Display",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "email_segmentation_agent"
+    },
+    {
+      "source": "email_segmentation_agent",
+      "target": "output_node"
+    }
+  ],
+  "metadata": {
+    "pattern": "Single Agent",
+    "description": "Email Lead Segmentation & Analytics Dashboard",
+    "created": "2026-02-07T07:22:39Z"
+  }
+}

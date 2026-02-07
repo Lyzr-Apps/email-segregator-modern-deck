@@ -1,0 +1,88 @@
+{
+  "agent_name": "Email Segmentation Agent",
+  "agent_id": "6986e8372bbf2672a222c2f6",
+  "test_message": "Analyze this CSV data: Email,Playbook Title,Date\njohn.doe@company.com,Marketing 101,2024-03-15\nsarah@gmail.com,Sales Mastery,2024-03-18\nmike@yahoo.com,Lead Generation,2024-03-20\nalice@techcorp.io,Marketing 101,2024-03-22\nbob@hotmail.com,Sales Mastery,2024-03-25",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-07T07:23:26.605662",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "emails": [
+        {
+          "email": "john.doe@company.com",
+          "emailType": "business",
+          "playbookTitle": "Marketing 101",
+          "date": "2024-03-15",
+          "week": "2024-11",
+          "month": "2024-03",
+          "year": "2024"
+        },
+        {
+          "email": "sarah@gmail.com",
+          "emailType": "free",
+          "playbookTitle": "Sales Mastery",
+          "date": "2024-03-18",
+          "week": "2024-12",
+          "month": "2024-03",
+          "year": "2024"
+        },
+        {
+          "email": "mike@yahoo.com",
+          "emailType": "free",
+          "playbookTitle": "Lead Generation",
+          "date": "2024-03-20",
+          "week": "2024-12",
+          "month": "2024-03",
+          "year": "2024"
+        },
+        {
+          "email": "alice@techcorp.io",
+          "emailType": "business",
+          "playbookTitle": "Marketing 101",
+          "date": "2024-03-22",
+          "week": "2024-12",
+          "month": "2024-03",
+          "year": "2024"
+        },
+        {
+          "email": "bob@hotmail.com",
+          "emailType": "free",
+          "playbookTitle": "Sales Mastery",
+          "date": "2024-03-25",
+          "week": "2024-13",
+          "month": "2024-03",
+          "year": "2024"
+        }
+      ],
+      "summary": {
+        "totalLeads": 5,
+        "businessLeads": 2,
+        "freeLeads": 3,
+        "playbookBreakdown": {
+          "Marketing 101": {
+            "total": 2,
+            "business": 2,
+            "free": 0
+          },
+          "Sales Mastery": {
+            "total": 2,
+            "business": 0,
+            "free": 2
+          },
+          "Lead Generation": {
+            "total": 1,
+            "business": 0,
+            "free": 1
+          }
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Email Segmentation Agent",
+      "timestamp": "2023-10-06T14:30:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"emails\": [\n      {\n        \"email\": \"john.doe@company.com\",\n        \"emailType\": \"business\",\n        \"playbookTitle\": \"Marketing 101\",\n        \"date\": \"2024-03-15\",\n        \"week\": \"2024-11\",\n        \"month\": \"2024-03\",\n        \"year\": \"2024\"\n      },\n      {\n        \"email\": \"sarah@gmail.com\",\n        \"emailType\": \"free\",\n        \"playbookTitle\": \"Sales Mastery\",\n        \"date\": \"2024-03-18\",\n        \"week\": \"2024-12\",\n        \"month\": \"2024-03\",\n        \"year\": \"2024\"\n      },\n      {\n        \"email\": \"mike@yahoo.com\",\n        \"emailType\": \"free\",\n        \"playbookTitle\": \"Lead Generation\",\n        \"date\": \"2024-03-20\",\n        \"week\": \"2024-12\",\n        \"month\": \"2024-03\",\n        \"year\": \"2024\"\n      },\n      {\n        \"email\": \"alice@techcorp.io\",\n        \"emailType\": \"business\",\n        \"playbookTitle\": \"Marketing 101\",\n        \"date\": \"2024-03-22\",\n        \"week\": \"2024-12\",\n        \"month\": \"2024-03\",\n        \"year\": \"2024\"\n      },\n      {\n        \"email\": \"bob@hotmail.com\",\n        \"emailType\": \"free\",\n        \"playbookTitle\": \"Sales Mastery\",\n        \"date\": \"2024-03-25\",\n        \"week\": \"2024-13\",\n        \"month\": \"2024-03\",\n        \"year\": \"2024\"\n      }\n    ],\n    \"summary\": {\n      \"totalLeads\": 5,\n      \"businessLeads\": 2,\n      \"freeLeads\": 3,\n      \"playbookBreakdown\": {\n        \"Marketing 101\": {\n          \"total\": 2,\n          \"business\": 2,\n          \"free\": 0\n        },\n        \"Sales Mastery\": {\n          \"total\": 2,\n          \"business\": 0,\n          \"free\": 2\n        },\n        \"Lead Generation\": {\n          \"total\": 1,\n          \"business\": 0,\n          \"free\": 1\n        }\n      }\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Email Segmentation Agent\",\n    \"timestamp\": \"2023-10-06T14:30:00Z\"\n  }\n}"
+}
